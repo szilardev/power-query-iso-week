@@ -1,6 +1,21 @@
 # Power Query ISO 8601 Week Calculator
 
-A custom Power Query (M) function to accurately calculate the ISO 8601 week number from any date or datetime. By implementing an ordinal date-based algorithm, it perfectly handles complex year-end edge cases for seamless use in Power BI and Excel.
+A reusable Power Query (M) function for calculating ISO 8601 week numbers from date or datetime values.
+
+It is useful for Power BI and Excel reporting models where business weeks must follow ISO 8601 logic instead of culture-dependent or locale-specific week numbering.
+
+## Why not just use Date.WeekOfYear?
+
+Power Query has a built-in `Date.WeekOfYear` function, but it does not directly implement the full ISO 8601 week-numbering logic.
+
+Even when using `Day.Monday`, year-end edge cases may not match ISO week rules. ISO week 1 is the week that contains the first Thursday of the Gregorian year, and some dates at the beginning or end of a calendar year belong to the ISO week-year of the previous or next year.
+
+## Features
+
+- Calculates ISO 8601 week numbers
+- Handles year-end edge cases
+- Works with `date` and `datetime` values
+- Reusable in Power BI and Excel Power Query
 
 ## The Algorithm
 
@@ -31,3 +46,10 @@ Once saved, you can use this function in your datasets by adding a Custom Column
 
 ```powerquery
 = GetISOWeek([YourDateColumn])
+= GetISOWeek(#date(2025, 1, 1))
+```
+
+## Important note
+
+This function returns the ISO week number only.  
+For complete ISO week-based reporting, you should also calculate the ISO week-year.
